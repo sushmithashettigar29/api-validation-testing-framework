@@ -5,6 +5,28 @@ const validateRequest = require("../middleware/validationMiddleware");
 
 const router = express.Router();
 
+/**
+ * @swagger
+ * /auth/register:
+ *   post:
+ *     summary: Register a new user
+ *     tags: [Authentication]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               email:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       201:
+ *         description: User registered successfully
+ */
+
 router.post(
   "/register",
   [
@@ -16,6 +38,28 @@ router.post(
   validateRequest,
   register
 );
+
+/**
+ * @swagger
+ * /auth/login:
+ *   post:
+ *     summary: Login user and generate JWT
+ *     tags: [Authentication]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               email:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: JWT token generated
+ */
 
 router.post(
   "/login",
