@@ -1,7 +1,5 @@
 const jwt = require("jsonwebtoken");
-
-// Temporary in-memory user store
-const users = [];
+const users = require("../data/userStore");
 
 const register = (req, res) => {
   const { email, password } = req.body;
